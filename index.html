@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Église du Vieux Bourg</title>
+<style>
+  html,body{margin:0;height:100%;font:16px system-ui,sans-serif;background:#cfd8e3;overflow:hidden}
+  canvas{display:block}
+  body.ar{background:transparent}
+  #ui{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:12px;pointer-events:none;box-sizing:border-box}
+  .carte{pointer-events:auto;background:rgba(255,255,255,.92);color:#111;border-radius:14px;padding:12px;margin:0 auto;width:100%;max-width:520px;box-sizing:border-box}
+  #message:empty{display:none}
+  input{width:100%;box-sizing:border-box;padding:10px;margin:4px 0;font:inherit}
+  button{font:inherit;padding:11px 14px;margin:4px;border:0;border-radius:10px;background:#dde3ea;color:#111}
+  button.fort{background:#1d5fd1;color:#fff}
+  button:disabled{opacity:.4}
+  .rang{display:flex;flex-wrap:wrap;justify-content:center}
+  #croix{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:44px;color:#ffd400;text-shadow:0 0 4px #000}
+  [hidden]{display:none!important}
+  canvas{position:relative;touch-action:none}
+  video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+</style>
+</head>
+<body>
+<video id="video" autoplay playsinline muted hidden></video>
+<div id="ui">
+  <div id="message" class="carte"></div>
+  <div id="croix" hidden>⊕</div>
+  <div class="carte">
+    <div id="p-accueil">
+      <strong>Église du Vieux Bourg</strong>
+      <input id="a" placeholder="Repère A : latitude, longitude" inputmode="text">
+      <input id="b" placeholder="Repère B : latitude, longitude" inputmode="text">
+      <div class="rang">
+        <button id="caler" class="fort" disabled>Caler sur place</button>
+        <button id="maquette" disabled>Maquette</button>
+        <button id="apercu" disabled>Aperçu 3D</button>
+      </div>
+      <hr>
+      <div>Sans ARCore : vue fixe par la caméra</div>
+      <input id="v" placeholder="Où je me tiens : latitude, longitude">
+      <div class="rang"><button id="gps">Ma position GPS</button><button id="vue" class="fort" disabled>Vue fixe</button></div>
+    </div>
+    <div id="p-visee" class="rang" hidden>
+      <button data-a="retour">Retour</button><button data-a="valider" class="fort">Valider</button>
+    </div>
+    <div id="p-place" hidden>
+      <div class="rang"><button data-a="gauche">Gauche</button><button data-a="droite">Droite</button><button data-a="loin">Plus loin</button><button data-a="pres">Plus près</button></div>
+      <div class="rang"><button data-a="tm">Tourner −1°</button><button data-a="tp">Tourner +1°</button><button data-a="haut">Monter</button><button data-a="bas">Descendre</button></div>
+      <div class="rang"><button data-a="retour">Recommencer</button></div>
+    </div>
+    <div id="p-vue" class="rang" hidden><button data-a="vhaut">Église plus haut</button><button data-a="vbas">Église plus bas</button><button data-a="retour">Retour</button></div>
+    <div id="p-apercu" class="rang" hidden><button data-a="retour">Retour</button></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
